@@ -216,7 +216,8 @@ html { scroll-padding-top: 5rem; }
 }
 
 /* Portada */
-.campo { padding-block: 0; overflow-x: clip; }
+/* El margen lateral lo pone .hero, como en el resto de bloques; si .campo también lo pusiera, en móvil se doblaría */
+.campo { padding: 0; overflow-x: clip; }
 .hero { padding: 2rem 0 4rem; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 2.5rem; align-items: center; }
 .hero h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 1; margin-bottom: 0.3em; }
 .lema { font-size: 1.4rem; max-width: 28rem; font-weight: 600; }
@@ -383,7 +384,7 @@ h2 { text-shadow: 0.05em 0.05em 0 var(--faro); }
 app-rotador { display: block; flex: 1; min-width: 0; }
 /* El carrusel llena todo el alto de la columna, hasta el borde de abajo de la portada: así el sol siempre
    queda cortado por ese borde, sea la pantalla alta o baja (antes se quedaba arriba y se veía el círculo entero) */
-.rotador { position: relative; width: 100%; height: 100%; min-height: 30rem; padding-top: 1rem; }
+.rotador { position: relative; width: 100%; height: 100%; min-height: 30rem; }
 /* La escena ocupa toda la columna (tamaño definido, para que funcionen las unidades cqh).
    Recorta solo por abajo: las motos que esperan su turno no asoman y el halo puede salirse por los lados. */
 .rotador-escena {
@@ -442,42 +443,29 @@ app-malaga svg { display: block; width: 100%; height: 100%; }
   /* La moto se apoya sobre el sol (--sol), a la misma distancia del borde de abajo en cualquier pantalla */
   --o: 0; --a: calc(var(--o) * var(--paso, 72deg)); --rx: min(13rem, 34cqw); --ry: calc(var(--sol) * 1.3);
   position: absolute; left: 50%; top: calc(100% - var(--sol) * 0.42); z-index: 1; margin: 0; pointer-events: none;
-  opacity: 0.9; filter: blur(3px) brightness(0.75); scale: 0.82;
+  opacity: 0; filter: blur(3px) brightness(0.75); scale: 0.82;
   transform: translate(-50%, -50%) translate(calc(sin(var(--a)) * var(--rx)), calc((1 - cos(var(--a))) * var(--ry)));
-  transition: --a 1.7s cubic-bezier(0.6, 0, 0.2, 1), filter 1.2s ease, scale 1.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.6s ease;
+  transition: --a 1.7s cubic-bezier(0.6, 0, 0.2, 1), filter 1.2s ease, scale 1.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 1.1s ease;
 }
+/* Solo se ve la moto de delante: las demás se funden mientras viajan, así ninguna asoma cortada por el borde */
 .rotador figure.al-frente { opacity: 1; filter: none; scale: 1; }
 /* Las que dan la vuelta por debajo saltan sin cruzar la escena */
 .rotador figure.lejos { transition: none; opacity: 0; }
 .rotador img {
-  width: auto; height: auto; max-width: min(46rem, 112cqw); max-height: min(var(--sol) * 0.78, 70cqh);
+  width: auto; height: auto; max-width: min(46rem, 100cqw); max-height: min(var(--sol) * 0.78, 70cqh);
   filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.45));
 }
 
 
-.rotador-mandos { display: flex; justify-content: center; position: relative; z-index: 2; }
-/* Puntos que se alargan y se llenan en 4 s: cuando se llena, entra el siguiente Vespino */
-.rotador-puntos { display: flex; gap: 0.35rem; }
-.rotador-puntos button {
-  position: relative; width: 1.1rem; height: 2rem; padding: 0; border: 0; background: none; cursor: pointer;
-  transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.rotador-puntos button::before, .rotador-puntos button::after {
-  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 0.6rem; translate: 0 -50%; border-radius: 99px;
-}
-.rotador-puntos button::before { background: rgba(255, 255, 255, 0.3); transition: background 0.2s; }
-.rotador-puntos button:hover::before { background: rgba(255, 255, 255, 0.6); }
-.rotador-puntos button::after { background: var(--faro); transform: scaleX(0); transform-origin: left; }
-.rotador-puntos button.activo { width: 3.4rem; }
-.rotador-puntos button.activo::after { animation: cuenta 4s linear forwards; }
-.rotador.parado .rotador-puntos button.activo::after { animation-play-state: paused; }
-@keyframes cuenta { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
   .rotador figure { transition: none; }
-  .rotador-puntos button.activo::after { animation: none; transform: none; }
 }
+/* Móvil: escena más baja, sin hueco vacío encima de la moto, y la moto más grande respecto al sol */
 @media (max-width: 52rem) {
-  .rotador { min-height: 29rem; }
+  .rotador { min-height: 19rem; }
+  .rotador-escena { --sol: min(100cqw, 26rem); }
+  .rotador figure { top: calc(100% - var(--sol) * 0.4); }
+  .rotador img { max-width: 92cqw; max-height: min(var(--sol) * 0.72, 86cqh); }
 }
 
 /* Cronología horizontal: las tarjetas se deslizan de lado y el Vespino recorre la carretera de izquierda a derecha */
@@ -485,33 +473,46 @@ app-malaga svg { display: block; width: 100%; height: 100%; }
 .bloque-crono > h2, .bloque-crono > .intro, .bloque-crono > p { max-width: var(--ancho); margin-inline: auto; padding-inline: 1.25rem; }
 /* La primera tarjeta empieza alineada con el texto de la sección, no en mitad de la pantalla */
 .crono { --progreso: 0; --ancho-tarjeta: min(23rem, 82vw); --borde: calc(max(0px, (100% - var(--ancho)) / 2) + 1.25rem); margin: 2rem 0 1.5rem; }
+/* overflow-y: hidden es clave en el móvil: con overflow-x: auto el eje vertical pasa a auto y, si las tarjetas
+   sobresalen un poco (sombra, giro al entrar), la pista se quedaba el gesto vertical y la página no bajaba */
 .crono-pista {
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
   padding: 1rem var(--borde) 1.5rem; scroll-padding-inline: var(--borde); outline-offset: -4px; cursor: grab;
 }
 .crono-pista.arrastrando { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .crono-pista::-webkit-scrollbar { display: none; }
 .crono-lista { display: flex; gap: 1.5rem; width: max-content; list-style: none; margin: 0; padding: 0; }
 .crono-pista li { flex: 0 0 var(--ancho-tarjeta); scroll-snap-align: start; display: flex; }
+/* Tarjeta: misma altura y misma estructura en todas. Arriba la imagen a tamaño fijo con la placa del año, debajo el texto */
 .crono-tarjeta {
-  width: 100%; background: #fff; border: var(--borde); border-radius: var(--radio); padding: 1.1rem 1.3rem 1.3rem;
+  display: flex; flex-direction: column; width: 100%; overflow: hidden; background: #fff; border: var(--borde); border-radius: var(--radio);
   box-shadow: var(--sombra-carta); opacity: 0.72; transform: scale(0.97); transition: opacity 0.4s, transform 0.4s, box-shadow 0.4s;
 }
 .crono-pista li.activa .crono-tarjeta { opacity: 1; transform: none; box-shadow: 6px 6px 0 var(--faro); }
-.crono-anio { display: inline-block; margin: 0 0 0.5rem; padding: 0.15rem 0.7rem; background: var(--verde); color: #fff; border-radius: 6px; font: 400 1.6rem/1.2 var(--placa); }
-.crono-tarjeta h3 { margin-bottom: 0.3em; }
-.crono-tarjeta p:not(.crono-anio) { margin-bottom: 0.7em; }
-.crono-tarjeta img { width: 100%; border-radius: var(--radio-chico); margin-top: 0.4rem; }
-/* Hueco para la foto que falta: imagen rota, para que se vea que hay que ponerla */
-.crono-sin-foto {
-  display: grid; place-items: center; gap: 0.5rem; margin-top: 0.4rem; aspect-ratio: 4 / 3; border-radius: 8px;
-  border: 2px dashed rgba(35, 33, 36, 0.3); color: var(--tinta-suave);
-  background: repeating-linear-gradient(-45deg, var(--esmalte) 0 10px, var(--esmalte-oscuro) 10px 20px);
-  font: 400 0.8rem/1 var(--placa); letter-spacing: var(--espaciado-etiqueta); text-transform: uppercase; align-content: center;
+.crono-media { position: relative; aspect-ratio: 16 / 10; flex: none; overflow: hidden; background: var(--verde-hondo); border-bottom: var(--borde); }
+.crono-media img { width: 100%; height: 100%; object-fit: cover; }
+/* Placa del año, siempre en la misma esquina de la imagen */
+.crono-anio {
+  position: absolute; left: 0.8rem; bottom: 0.8rem; margin: 0; padding: 0.2rem 0.7rem; background: var(--faro); color: var(--tinta);
+  border: 2px solid var(--tinta); border-radius: var(--radio-chico); box-shadow: 3px 3px 0 var(--tinta); font: 400 1.35rem/1.2 var(--placa);
 }
-.crono-sin-foto svg { width: 3rem; height: 3rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.crono-sin-foto-raya { stroke: var(--morado); stroke-width: 3.5; }
-.crono-sin-foto span { background: var(--esmalte); padding: 0.3rem 0.55rem; border-radius: 6px; }
+/* Sin foto: el año gigante sobre el sol a rayas de la portada, para que la tarjeta luzca igual que las que tienen foto */
+.crono-media.sin-foto {
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 50% 118%, var(--faro) 0 22%, #6fbf8a 22% 34%, transparent 34%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 0.9rem, transparent 0.9rem 1.5rem),
+    linear-gradient(160deg, var(--morado), var(--verde-hondo) 75%);
+}
+.crono-media.sin-foto .crono-anio { display: none; }
+.crono-media-anio { font: 400 clamp(3.6rem, 17vw, 5rem)/1 var(--titular); color: var(--esmalte); text-shadow: 0.06em 0.06em 0 var(--tinta); translate: 0 -0.2em; }
+.crono-media-falta {
+  position: absolute; right: 0.7rem; top: 0.7rem; padding: 0.3rem 0.55rem; border-radius: 999px; background: rgba(35, 33, 36, 0.6); color: var(--esmalte);
+  font: 400 0.66rem/1 var(--placa); letter-spacing: var(--espaciado-etiqueta); text-transform: uppercase;
+}
+.crono-cuerpo { padding: 1rem 1.2rem 1.2rem; }
+.crono-cuerpo h3 { margin-bottom: 0.35em; }
+.crono-cuerpo p { margin: 0; font-size: 1.05rem; line-height: 1.45; color: var(--tinta-suave); }
 
 /* La carretera: el Vespino va de izquierda a derecha según se avanza por los años */
 .crono-carretera { position: relative; margin: 0 max(1.25rem, calc((100% - var(--ancho)) / 2)); padding: 0 3rem; }
@@ -767,6 +768,13 @@ app-tarjeta-articulo { width: 100%; }
   .pasos::after { animation: linea-llena linear both; animation-timeline: --restaura; animation-range: cover 20% cover 65%; }
   .pasos li::before { animation: paso-enciende linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
 }
+/* Móvil: la moto no va fija y está arriba del todo; si su color dependiera de toda la sección, seguiría gris
+   cuando ya ha salido de la pantalla. Aquí se colorea con su propio paso por la pantalla y ya está a color a media altura. */
+@supports (animation-timeline: view()) {
+  @media (max-width: 52rem) {
+    .restaura-moto img, .restaura-moto p { animation-timeline: view(); animation-range: entry 30% cover 45%; }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .restaura-moto img, .restaura-moto p, .pasos::after, .pasos li::before { animation: none; }
 }
@@ -912,7 +920,6 @@ app-tarjeta-articulo { width: 100%; }
 
 @media (max-width: 52rem) {
   .hero { min-height: auto; padding-top: 1rem; }
-  .rotador { --R: min(11rem, 36vw); }
 }
 
 /* Portadas en pantallas bajas (portátiles): todo cabe en una pantalla */

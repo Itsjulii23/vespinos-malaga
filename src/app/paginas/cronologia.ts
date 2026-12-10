@@ -10,24 +10,23 @@ import { GALERIA, HISTORIA } from '../datos/datos';
         <ol class="crono-lista">
           @for (h of hitos; track h.anio; let i = $index) {
             <li [class.activa]="i === actual()">
-              <div class="crono-tarjeta">
-                <p class="crono-anio">{{ h.anio }}</p>
-                <h3>{{ h.titulo }}</h3>
-                <p>{{ h.texto }}</p>
-                @if (foto(h.foto); as f) {
-                  <img [src]="f.src" [alt]="f.pie" loading="lazy" [width]="f.ancho" [height]="f.alto" draggable="false" />
-                } @else {
-                  <div class="crono-sin-foto">
-                    <svg viewBox="0 0 48 48" aria-hidden="true">
-                      <path d="M6 10h36v28H6z" />
-                      <path d="M6 30l10-9 8 7 6-5 12 10" />
-                      <circle cx="33" cy="17" r="3.5" />
-                      <path class="crono-sin-foto-raya" d="M4 44L44 4" />
-                    </svg>
-                    <span>Falta foto de {{ h.anio }}</span>
-                  </div>
-                }
-              </div>
+              <!-- Todas las tarjetas iguales: arriba la imagen (siempre del mismo tamaño) con el año, debajo título y texto -->
+              <article class="crono-tarjeta">
+                <div class="crono-media" [class.sin-foto]="!foto(h.foto)">
+                  @if (foto(h.foto); as f) {
+                    <img [src]="f.src" [alt]="f.pie" loading="lazy" [width]="f.ancho" [height]="f.alto" draggable="false" />
+                  } @else {
+                    <!-- Sin foto todavía: el año en grande sobre el sol a rayas, y una etiqueta discreta para acordarse de ponerla -->
+                    <span class="crono-media-anio" aria-hidden="true">{{ h.anio }}</span>
+                    <span class="crono-media-falta">Foto pendiente</span>
+                  }
+                  <p class="crono-anio">{{ h.anio }}</p>
+                </div>
+                <div class="crono-cuerpo">
+                  <h3>{{ h.titulo }}</h3>
+                  <p>{{ h.texto }}</p>
+                </div>
+              </article>
             </li>
           }
         </ol>

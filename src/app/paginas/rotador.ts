@@ -1,27 +1,19 @@
-import { Component, effect, output, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, output, signal } from '@angular/core';
 import { RECORTES } from '../datos/datos';
 
-/** Carrusel circular: cada Vespino, sin fondo, sube desde abajo por un círculo, pasa por arriba y vuelve a bajar. */
+/**
+ * Carrusel circular: cada Vespino, sin fondo, sube desde abajo por un círculo, se queda delante del sol y se va por el otro lado.
+ * Sin mandos ni textos: solo las motos, que cambian solas. Al pasar el ratón por encima se para.
+ */
 @Component({
   selector: 'app-rotador',
   template: `
-    <div class="rotador" role="group" aria-roledescription="carrusel" aria-label="Vespinos" [style.--paso]="360 / motos.length + 'deg'"
-         [class.parado]="pausa()"
-         (mouseenter)="pausa.set(true)" (mouseleave)="pausa.set(false)"
-         (focusin)="pausa.set(true)" (focusout)="pausa.set(false)">
-      <!-- Sin textos: solo las barritas, que marcan el tiempo y dejan elegir moto. Los créditos de las fotos están en la galería. -->
-      <div class="rotador-mandos">
-        <div class="rotador-puntos">
-          @for (f of motos; track f.src; let i = $index) {
-            <button type="button" (click)="ir(i)" [class.activo]="i === actual()" (animationend)="alTerminar($event)"
-                    [attr.aria-label]="'Ver: ' + f.pie" [attr.aria-current]="i === actual()"></button>
-          }
-        </div>
-      </div>
+    <div class="rotador" role="img" aria-label="Vespinos de varias épocas" [style.--paso]="360 / motos.length + 'deg'"
+         (mouseenter)="pausa.set(true)" (mouseleave)="pausa.set(false)">
       <div class="rotador-escena">
         @for (f of motos; track f.src; let i = $index) {
-          <figure [style.--o]="posicion(i)" [class.al-frente]="i === actual()" [class.lejos]="posicion(i) >= 2 || posicion(i) <= -2" [attr.aria-hidden]="i !== actual()">
-            <img [src]="f.src" [alt]="f.pie" [width]="f.ancho" [height]="f.alto" [attr.loading]="i === 0 ? null : 'lazy'" />
+          <figure [style.--o]="posicion(i)" [class.al-frente]="i === actual()" [class.lejos]="posicion(i) >= 2 || posicion(i) <= -2" aria-hidden="true">
+            <img [src]="f.src" alt="" [width]="f.ancho" [height]="f.alto" [attr.loading]="i === 0 ? null : 'lazy'" />
           </figure>
         }
       </div>
@@ -38,6 +30,12 @@ export class Rotador {
 
   constructor() {
     effect(() => this.cambia.emit(this.actual()));
+    // Cambia de Vespino cada 4,5 s (con movimiento reducido, más despacio y sin viaje: solo se sustituye).
+    const reducido = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reloj = setInterval(() => {
+      if (!this.pausa() && !document.hidden) this.giro.update((g) => g + 1);
+    }, reducido ? 7000 : 4500);
+    inject(DestroyRef).onDestroy(() => clearInterval(reloj));
   }
 
   protected actual() {
@@ -45,33 +43,12 @@ export class Rotador {
     return ((this.giro() % n) + n) % n;
   }
 
-  /** Sitio de cada moto en la diagonal: 0 es el centro, -1 la que espera abajo y +1 la que ya se va arriba. */
+  /** Sitio de cada moto en el círculo: 0 es el centro, -1 la que espera abajo y +1 la que ya se va. */
   protected posicion(i: number) {
     const n = this.motos.length;
     let o = (this.actual() - i) % n;
     if (o > n / 2) o -= n;
     if (o < -n / 2) o += n;
     return o;
-  }
-
-  /**
-   * El punto activo se llena en 4 segundos (CSS); al terminar pasa al siguiente Vespino.
-   * Así la barra y el giro van siempre a la par, y al pausar se para todo.
-   * Con movimiento reducido la barra no se anima y el paso es solo manual.
-   */
-  protected alTerminar(e: AnimationEvent) {
-    if (e.animationName === 'cuenta') this.mover(1);
-  }
-
-  protected mover(paso: number) {
-    this.giro.update((g) => g + paso);
-  }
-
-  protected ir(i: number) {
-    const n = this.motos.length;
-    let d = i - this.actual();
-    if (d > n / 2) d -= n;
-    if (d < -n / 2) d += n;
-    this.mover(d);
   }
 }
