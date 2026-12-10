@@ -1,18 +1,19 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PATROCINADORES } from '../datos/datos';
+import { Cabeza } from './cabeza';
 
 @Component({
   selector: 'app-patrocinadores',
-  imports: [RouterLink],
+  imports: [RouterLink, Cabeza],
   template: `
-    <header class="cabeza"><h1>Patrocinadores</h1></header>
+    <app-cabeza titulo="Patrocinadores" texto="Gracias a las empresas y comercios que nos ayudan a mantener la sede, las rutas y las restauraciones." moto="img/recortes/vespino-tl.webp" />
     <section class="pagina">
-      <p class="intro">Gracias a las empresas y comercios que nos ayudan a mantener la sede, las rutas y las restauraciones.</p>
       <p class="etiqueta">Patrocinadores de ejemplo hasta tener los reales</p>
+      <!-- Cada patrocinador, en un rótulo esmaltado como los de los talleres de antes -->
       <ul class="logos">
-        @for (p of patrocinadores; track p.nombre) {
-          <li>
+        @for (p of patrocinadores; track p.nombre; let i = $index) {
+          <li [class]="'logo-' + colores[i % colores.length]">
             <span class="logo-hueco">{{ p.nombre }}</span>
             <p>{{ p.descripcion }}</p>
           </li>
@@ -29,4 +30,5 @@ import { PATROCINADORES } from '../datos/datos';
 })
 export class Patrocinadores {
   protected readonly patrocinadores = PATROCINADORES;
+  protected readonly colores = ['verde', 'morado', 'faro', 'tinta'];
 }

@@ -1,18 +1,20 @@
 import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { GALERIA, RECORTES } from '../datos/datos';
+import { Cabeza } from './cabeza';
 
 @Component({
   selector: 'app-galeria',
+  imports: [Cabeza],
   template: `
-    <header class="cabeza"><h1>Galería</h1></header>
+    <app-cabeza titulo="Galería" texto="Vespinos del club, rutas y quedadas. Pulsa una foto para verla grande." moto="img/recortes/vespino-negro.webp" />
     <section class="pagina pagina-ancha">
-      <p class="intro">Vespinos del club, rutas y quedadas. Pulsa una foto para verla grande.</p>
       <p class="etiqueta">Fotos de ejemplo de Wikimedia Commons hasta que el club mande las suyas</p>
       <ul class="mosaico">
         @for (f of fotos; track f.src; let i = $index) {
           <li>
             <button type="button" (click)="abrir(i)" [attr.aria-label]="'Ampliar: ' + f.pie">
               <img [src]="f.src" [alt]="f.pie" loading="lazy" [width]="f.ancho" [height]="f.alto" />
+              <span class="mosaico-pie" aria-hidden="true">{{ f.pie }}</span>
             </button>
           </li>
         }

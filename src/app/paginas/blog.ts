@@ -1,14 +1,14 @@
 import { Component, computed, signal } from '@angular/core';
 import { articulosPorMes } from '../datos/datos';
 import { TarjetaArticulo } from './tarjeta-articulo';
+import { Cabeza } from './cabeza';
 
 @Component({
   selector: 'app-blog',
-  imports: [TarjetaArticulo],
+  imports: [TarjetaArticulo, Cabeza],
   template: `
-    <header class="cabeza"><h1>Blog</h1></header>
+    <app-cabeza titulo="Blog" texto="Novedades del club, historia del Vespino y consejos de restauración." moto="img/recortes/vespino-alx.webp" />
     <section class="pagina pagina-ancha">
-      <p class="intro">Novedades del club, historia del Vespino y consejos de restauración.</p>
 
       <nav class="filtro-meses" aria-label="Filtrar por mes">
         <button type="button" [class.activo]="!mes()" [attr.aria-pressed]="!mes()" (click)="mes.set(null)">
