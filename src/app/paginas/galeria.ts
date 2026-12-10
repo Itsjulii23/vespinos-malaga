@@ -1,5 +1,5 @@
 import { Component, ElementRef, signal, viewChild } from '@angular/core';
-import { GALERIA } from '../datos/datos';
+import { GALERIA, RECORTES } from '../datos/datos';
 
 @Component({
   selector: 'app-galeria',
@@ -17,11 +17,17 @@ import { GALERIA } from '../datos/datos';
           </li>
         }
       </ul>
-      <details class="creditos">
+      <details class="creditos" id="creditos">
         <summary>Créditos de las fotos</summary>
         <ul>
           @for (f of fotos; track f.src) {
             <li>{{ f.pie }}: <a [href]="f.fuente">{{ f.autor }}</a>, {{ f.licencia }}</li>
+          }
+        </ul>
+        <p>Vespinos recortados, sin fondo, del carrusel de la portada:</p>
+        <ul>
+          @for (f of recortes; track f.src) {
+            <li>{{ f.pie }}: <a [href]="f.fuente">{{ f.autor }}</a>, {{ f.licencia }}. Foto recortada.</li>
           }
         </ul>
       </details>
@@ -46,6 +52,7 @@ import { GALERIA } from '../datos/datos';
 })
 export class Galeria {
   protected readonly fotos = GALERIA;
+  protected readonly recortes = RECORTES;
   protected readonly indice = signal(0);
   private readonly visor = viewChild.required<ElementRef<HTMLDialogElement>>('visor');
 

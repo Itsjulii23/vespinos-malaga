@@ -20,7 +20,12 @@
       </g>
     </svg>
   </a>
-  <nav class="menu" aria-label="Principal">
+  <!-- En pantallas estrechas el menú se pliega tras este botón; en las anchas el botón no se ve -->
+  <button type="button" class="menu-boton" aria-controls="menu-principal" [attr.aria-expanded]="menuAbierto()" (click)="menuAbierto.set(!menuAbierto())">
+    <span class="menu-boton-icono" aria-hidden="true"><i></i><i></i><i></i></span>
+    {{ menuAbierto() ? 'Cerrar' : 'Menú' }}
+  </button>
+  <nav class="menu" id="menu-principal" aria-label="Principal" [class.abierto]="menuAbierto()" (click)="cerrarMenu($event)">
     @for (e of enlaces; track e.ruta) {
       <a [routerLink]="e.ruta" routerLinkActive="activo">{{ e.texto }}</a>
     }
@@ -36,14 +41,50 @@
 
 <footer class="pie">
   <div class="pie-grid">
-    <div>
+    <div class="pie-marca">
       <p class="pie-titulo">{{ club.nombre }}</p>
-      <p>{{ club.sede.direccion }}, {{ club.sede.codigoPostal }} {{ club.sede.zona }}</p>
+      <p>{{ club.lema }}</p>
+      <a class="boton boton-chico" routerLink="/unete">Hazte socio</a>
     </div>
-    <div>
-      <p class="pie-titulo">Síguenos</p>
-      <p><a [href]="club.instagram" target="_blank" rel="noopener">Instagram {{ club.instagramUsuario }}</a></p>
+
+    <nav class="pie-col" aria-label="Pie de página">
+      <p class="pie-cab">La web</p>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        @for (e of enlaces; track e.ruta) {
+          <li><a [routerLink]="e.ruta">{{ e.texto }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div class="pie-col">
+      <p class="pie-cab">La sede</p>
+      <p>{{ club.sede.direccion }}<br />{{ club.sede.codigoPostal }} {{ club.sede.zona }}</p>
+      <p><a class="pie-enlace" href="https://www.google.com/maps/search/?api=1&query=C.%20Shanti%20And%C3%ADa%2C%2013%2C%2029006%20M%C3%A1laga" target="_blank" rel="noopener">Cómo llegar</a></p>
+    </div>
+
+    <div class="pie-col">
+      <p class="pie-cab">Síguenos</p>
+      <a class="pie-red" [href]="club.instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="1" class="pie-red-punto" /></svg>
+        <span>Instagram<small>{{ club.instagramUsuario }}</small></span>
+      </a>
+      <p class="pie-suave">Quedadas, rutas y restauraciones del club.</p>
     </div>
   </div>
-  <p class="pie-nota">© {{ anio }} {{ club.nombre }}. Las fotos son de ejemplo, de Wikimedia Commons, hasta que el club mande las suyas.</p>
+
+  <dl class="pie-datos">
+    @for (d of club.datos; track d.valor) {
+      <div><dt>{{ d.valor }}</dt><dd>{{ d.texto }}</dd></div>
+    }
+  </dl>
+
+  <div class="pie-base">
+    <p>© {{ anio }} {{ club.nombre }} · Hecho en Málaga, a 49 cc.</p>
+    <p>Fotos de ejemplo de Wikimedia Commons, hasta que el club mande las suyas · <a routerLink="/galeria" fragment="creditos">Créditos</a></p>
+    <button type="button" class="pie-arriba" (click)="subir()">
+      Volver arriba
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+    </button>
+  </div>
 </footer>

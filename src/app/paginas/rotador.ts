@@ -9,24 +9,14 @@ import { RECORTES } from '../datos/datos';
          [class.parado]="pausa()"
          (mouseenter)="pausa.set(true)" (mouseleave)="pausa.set(false)"
          (focusin)="pausa.set(true)" (focusout)="pausa.set(false)">
-      <p class="rotador-pie">
-        <span class="rotador-num">0{{ actual() + 1 }}<small>/0{{ motos.length }}</small></span>
-        <span class="rotador-nombre">{{ motos[actual()].pie }}</span>
-        <small class="rotador-credito">Foto: {{ motos[actual()].autor }}, {{ motos[actual()].licencia }}. Recortada.</small>
-      </p>
+      <!-- Sin textos: solo las barritas, que marcan el tiempo y dejan elegir moto. Los créditos de las fotos están en la galería. -->
       <div class="rotador-mandos">
-        <button type="button" class="rotador-flecha" (click)="mover(-1)" aria-label="Vespino anterior">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
-        </button>
         <div class="rotador-puntos">
           @for (f of motos; track f.src; let i = $index) {
             <button type="button" (click)="ir(i)" [class.activo]="i === actual()" (animationend)="alTerminar($event)"
                     [attr.aria-label]="'Ver: ' + f.pie" [attr.aria-current]="i === actual()"></button>
           }
         </div>
-        <button type="button" class="rotador-flecha" (click)="mover(1)" aria-label="Vespino siguiente">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg>
-        </button>
       </div>
       <div class="rotador-escena">
         @for (f of motos; track f.src; let i = $index) {

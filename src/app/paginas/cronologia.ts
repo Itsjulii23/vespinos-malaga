@@ -14,10 +14,18 @@ import { GALERIA, HISTORIA } from '../datos/datos';
                 <p class="crono-anio">{{ h.anio }}</p>
                 <h3>{{ h.titulo }}</h3>
                 <p>{{ h.texto }}</p>
-                @if (h.foto; as src) {
-                  @if (foto(src); as f) {
-                    <img [src]="f.src" [alt]="f.pie" loading="lazy" [width]="f.ancho" [height]="f.alto" draggable="false" />
-                  }
+                @if (foto(h.foto); as f) {
+                  <img [src]="f.src" [alt]="f.pie" loading="lazy" [width]="f.ancho" [height]="f.alto" draggable="false" />
+                } @else {
+                  <div class="crono-sin-foto">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                      <path d="M6 10h36v28H6z" />
+                      <path d="M6 30l10-9 8 7 6-5 12 10" />
+                      <circle cx="33" cy="17" r="3.5" />
+                      <path class="crono-sin-foto-raya" d="M4 44L44 4" />
+                    </svg>
+                    <span>Falta foto de {{ h.anio }}</span>
+                  </div>
                 }
               </div>
             </li>
@@ -63,8 +71,8 @@ export class Cronologia implements AfterViewInit {
   private readonly pista = viewChild.required<ElementRef<HTMLElement>>('pista');
   private readonly destruir = inject(DestroyRef);
 
-  protected foto(src: string) {
-    return GALERIA.find((f) => f.src === src);
+  protected foto(src?: string) {
+    return src ? GALERIA.find((f) => f.src === src) : undefined;
   }
 
   /** Lleva la pista hasta la tarjeta de ese año, sin mover la página en vertical. */

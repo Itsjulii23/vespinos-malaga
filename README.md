@@ -9,25 +9,29 @@ Está hecha con Angular y no tiene servidor ni base de datos: todo el contenido 
 ## Páginas
 
 - **Inicio.** Es la página más trabajada. De arriba abajo:
-  - Una portada a pantalla completa. Los Vespinos, recortados y sin fondo, suben desde el borde inferior por un arco, se posan sobre un sol retro a rayas y bajan por el otro lado. Cambian cada 4 segundos, marcados por una barrita que se llena, y se paran si pasas el ratón por encima. Detrás se ve una foto difuminada del Vespino que toca, bajo una capa oscura.
-  - Una cinta de texto en movimiento.
+  - Una portada a pantalla completa. Los Vespinos, recortados y sin fondo, suben desde el borde inferior por un arco, se posan sobre un sol retro a rayas y bajan por el otro lado. Cambian cada 4 segundos, marcados por una barrita que se llena, y se paran si pasas el ratón por encima. No llevan texto para que la moto sea la protagonista; los créditos de estas fotos están en la galería. Detrás se ve una foto difuminada del Vespino que toca, bajo una capa oscura, y al pie la silueta de Málaga de noche (los Montes, Gibralfaro y la Alcazaba, la Catedral, las palmeras del Parque, el Cubo del Pompidou, un velero, La Farola y la Malagueta). Detrás de todo, la palabra VESPINO en letras gigantes de contorno, que se desliza al bajar. La silueta está dibujada en `src/app/paginas/malaga.ts`.
+  - Una cinta en movimiento con frases del club separadas por iconos del Vespino (bujía, llave, casco, rueda y pistón). Las frases están en `club.json`, en `cinta`.
   - "Qué hacemos": tres fotos grandes con su color (taller, carretera y sede).
   - "Cómo restauramos": una banda oscura. El Vespino pasa de chatarra gris a color mientras bajas por los cuatro pasos.
-  - La historia del Vespino de 1968 a hoy: una fila de tarjetas que se desliza de lado, con un Vespino que avanza por una carretera según el año. En el ordenador también se puede arrastrar con el ratón.
-  - Curiosidades, los últimos artículos del blog, dónde está la sede, la próxima quedada y una llamada final para unirse.
+  - La historia del Vespino de 1968 a hoy: una fila de tarjetas que se desliza de lado, con un Vespino que avanza por una carretera según el año. En el ordenador también se puede arrastrar con el ratón. Los años sin foto muestran un hueco de "Falta foto": se rellena poniendo una `foto` de la galería en ese año de `historia.json`.
+  - "El álbum del club": un mosaico de fotos de distintos tamaños. Al pasar el ratón la foto se acerca y aparece su pie en una placa, y cada foto lleva a la galería.
+  - Los últimos artículos del blog.
+  - "Dónde estamos", con la dirección, un botón de "Cómo llegar" y el mapa de Google de la sede.
+  - Justo después de la historia del Vespino, la próxima quedada, presentada como una entrada impresa: talón con la fecha, título, cuándo, dónde y qué es, y un sello con los días que faltan. Dentro de la propia entrada están los botones para ver los detalles o unirse al club. Si la quedada es la Papanoelada o cae en diciembre, la entrada sale en rojo, con gorro de Papá Noel, guirnalda de luces y nieve. Si no hay ninguna quedada próxima, se ve solo la invitación a unirse.
 - **Quiénes somos:** la historia del club, la sede y las cifras.
 - **Quedadas:** el listado y una página para cada una. Las que todavía no han pasado salen como "próximas" solas, según la fecha.
 - **Blog:** artículos del club agrupados por meses, con un filtro por mes y una página para cada artículo.
 - **Galería:** un mosaico de fotos con visor a pantalla completa y los créditos de cada foto.
 - **Patrocinadores** y **Únete**.
 
-La cabecera se queda fija arriba al hacer scroll. Al cambiar de página hay un fundido suave, y quien tiene activado "reducir movimiento" en su sistema ve la web sin animaciones.
+La cabecera se queda fija arriba al hacer scroll, con una barra fina que marca cuánto llevas leído. En el menú, al pasar el ratón el texto sube y aparece en verde, y la página activa lleva una estrellita debajo. Al bajar por la portada hay más efectos hechos solo con CSS: las fotos se mueven a otra velocidad, las del álbum se destapan, las tarjetas de la historia se enderezan, la entrada de la quedada cae y se estampa el sello, y el mapa entra de lado. El pie de página lleva el lema, los enlaces, la sede con "Cómo llegar", Instagram, las cifras del club y un botón para volver arriba. Al cambiar de página hay un fundido suave, y quien tiene activado "reducir movimiento" en su sistema ve la web sin animaciones.
 
 ## El estilo
 
 La idea es una web moderna por dentro y retro por fuera, como los Vespinos de los 60 y 70 que restaura el club.
 
 - **Colores:** verde y morado, los del club, con un blanco roto de fondo, un negro apagado para el texto y un verde claro de faro para los detalles. Están todos al principio de `src/styles.css`, en `:root`. Si cambias uno ahí, cambia en toda la web.
+- **Botones:** como rótulos esmaltados, con borde grueso, un poco de brillo y sombra morada desplazada. Al pasar el ratón se levantan y asoma una flecha; al pulsarlos se hunden.
 - **Letras:** siempre retro. Shrikhand para los titulares, Alfa Slab One para números, etiquetas y placas, y Zilla Slab para el texto. Las fuentes están instaladas en el proyecto, no se cargan de Google.
 - **Reglas de diseño:** están en [DESIGN.md](DESIGN.md) y hay que leerlas antes de tocar la interfaz. Un test (`src/app/estilos.spec.ts`) falla si alguien usa una letra que no sea una de las tres.
 - **Para quién es la web y qué se busca con ella:** está en [PRODUCT.md](PRODUCT.md).
@@ -55,7 +59,7 @@ Los textos y las fotos no están dentro del código: viven en `src/app/datos/`, 
 
 | Archivo | Qué contiene |
 |---|---|
-| `club.json` | Nombre, lema, descripción, sede, Instagram, cifras, "Qué hacemos", los pasos de la restauración, las curiosidades y las palabras de la cinta |
+| `club.json` | Nombre, lema, descripción, sede, Instagram, cifras, "Qué hacemos", los pasos de la restauración y las palabras de la cinta |
 | `quedadas.json` | Una entrada por quedada |
 | `blog.json` | Los artículos del blog |
 | `galeria.json` | Las fotos de la galería, con su tamaño, pie y créditos |
@@ -105,6 +109,8 @@ El blog ordena y agrupa los artículos por mes a partir de la `fecha`, así que 
 2. Añade una entrada en `galeria.json` con la ruta, el ancho y el alto en píxeles y un pie de foto.
 
 El tamaño tiene que ser el real, para que la página no dé saltos mientras cargan las fotos.
+
+Las seis fotos del álbum de la portada se eligen en `src/app/paginas/inicio.ts`, en la lista `album`. Tienen que estar también en `galeria.json`.
 
 ### Cambiar los Vespinos de la portada
 
