@@ -18,9 +18,9 @@
     { "titulo": "Montar y probar", "texto": "Se monta, se ajusta y se prueba por la calle antes de darlo por bueno." }
   ],
   "queHacemos": [
-    { "etiqueta": "Taller", "titulo": "Restauramos", "texto": "Rescatamos Vespinos olvidados en trasteros y cocheras y los devolvemos a la calle, pieza a pieza.", "foto": "img/vespinos/vespino-01.jpg" },
-    { "etiqueta": "Carretera", "titulo": "Salimos de ruta", "texto": "Rutas en grupo, quedadas y salidas solidarias por Málaga y alrededores, a ritmo de 49 cc.", "foto": "img/vespinos/vespino-04.jpg" },
-    { "etiqueta": "Sede", "titulo": "Nos juntamos", "texto": "En el local de Teatinos charlamos, compartimos piezas y nos echamos una mano con las averías.", "foto": "img/vespinos/vespino-06.jpg" }
+    { "etiqueta": "Taller", "titulo": "Restauramos", "texto": "Rescatamos Vespinos olvidados en trasteros y cocheras y los devolvemos a la calle, pieza a pieza.", "foto": "img/vespinos/vespino-01.webp" },
+    { "etiqueta": "Carretera", "titulo": "Salimos de ruta", "texto": "Rutas en grupo, quedadas y salidas solidarias por Málaga y alrededores, a ritmo de 49 cc.", "foto": "img/vespinos/vespino-04.webp" },
+    { "etiqueta": "Sede", "titulo": "Nos juntamos", "texto": "En el local de Teatinos charlamos, compartimos piezas y nos echamos una mano con las averías.", "foto": "img/vespinos/vespino-06.webp" }
   ],
   "cinta": [
     "Aquí ningún Vespino se queda en el trastero",

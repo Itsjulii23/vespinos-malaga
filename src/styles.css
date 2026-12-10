@@ -27,7 +27,6 @@
   --borde: 3px solid var(--tinta);
   --sombra-carta: 0 0 0 1px rgba(35, 33, 36, 0.07), 0 2px 4px rgba(35, 33, 36, 0.06), 0 14px 30px -16px rgba(35, 33, 36, 0.38);
   --sombra-carta-alta: 0 0 0 1px rgba(35, 33, 36, 0.07), 0 4px 8px rgba(35, 33, 36, 0.06), 0 28px 46px -22px rgba(35, 33, 36, 0.5);
-  --sombra-placa: 6px 6px 0 var(--tinta);
 
   /* Espaciado de letras: las etiquetas en mayúsculas respiran, los botones un poco y los titulares van casi juntos */
   --espaciado-etiqueta: 0.1em;
@@ -238,15 +237,12 @@ html { scroll-padding-top: 5rem; }
 .bloque h2 { margin-top: 0; }
 
 .banda { max-width: none; background: var(--morado); color: #fff; text-align: center; padding-inline: 1.25rem; }
-.banda-faro { background: var(--faro); color: var(--tinta); }
 .banda > * { margin-left: auto; margin-right: auto; }
 .banda-texto { font-size: 1.3rem; }
-.banda-faro .boton { background: var(--tinta); color: #fff; border-color: var(--tinta); }
 
 /* Quiénes somos */
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
 .foto { width: 100%; border: 5px solid #fff; border-radius: var(--radio); box-shadow: var(--sombra-carta); }
-.foto-ancha { max-width: 48rem; margin: 1.5rem 0; }
 .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem; margin: 0; }
 .cifras div { background: var(--tinta); color: #fff; padding: 1.25rem 1.5rem; border-radius: var(--radio); box-shadow: 5px 5px 0 var(--morado); }
 .cifras dt { font: 400 3.4rem/1 var(--placa); color: var(--faro); }
@@ -648,7 +644,7 @@ app-tarjeta-articulo { width: 100%; }
 @media (hover: none) { .album-pie { opacity: 1; translate: none; } }
 @media (prefers-reduced-motion: reduce) { .album-mosaico img, .album-pie, .album-mosaico a::after { transition: none; } }
 /* Dónde estamos: dirección a un lado y el mapa de Google al otro */
-.donde { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2rem 3rem; align-items: center; }
+.donde { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2rem 3rem; align-items: center; overflow-x: clip; padding-block: 8px; }
 .donde-direccion { font: 400 1.35rem/1.35 var(--placa); color: var(--verde); }
 .donde .acciones { align-items: center; gap: 1.2rem; margin-top: 1.25rem; }
 .donde-mapa {

@@ -248,12 +248,12 @@ export class Inicio {
   protected readonly iconos = ['bujia', 'llave', 'casco', 'rueda', 'piston'];
   /** Fotos del álbum de la portada, en el orden en que encajan en el mosaico. */
   protected readonly album = [
-    'img/vespinos/vespino-10.jpg',
-    'img/vespinos/vespino-02.jpg',
-    'img/vespinos/vespino-09.jpg',
-    'img/vespinos/vespino-11.jpg',
-    'img/vespinos/vespino-12.jpg',
-    'img/vespinos/vespino-07.jpg',
+    'img/vespinos/vespino-10.webp',
+    'img/vespinos/vespino-02.webp',
+    'img/vespinos/vespino-09.webp',
+    'img/vespinos/vespino-11.webp',
+    'img/vespinos/vespino-12.webp',
+    'img/vespinos/vespino-07.webp',
   ]
     .map((src) => fotoDe(src))
     .filter((f) => !!f);

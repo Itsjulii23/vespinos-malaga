@@ -17,7 +17,7 @@
     "autor": "Antonio Jesus Mancera Blanco",
     "licencia": "CC BY-SA 3.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Vespino_Lujo_Super_Naranja_1971.jpg",
-    "fondo": "img/vespinos/vespino-01.jpg"
+    "fondo": "img/vespinos/vespino-01.webp"
   },
   {
     "src": "img/recortes/vespino-tl.webp",
@@ -27,7 +27,7 @@
     "autor": "Schumi4ever",
     "licencia": "CC BY-SA 4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Vespino_TL_del.jpg",
-    "fondo": "img/vespinos/vespino-03.jpg"
+    "fondo": "img/vespinos/vespino-03.webp"
   },
   {
     "src": "img/recortes/vespino-nlx.webp",
@@ -37,7 +37,7 @@
     "autor": "Schumi4ever",
     "licencia": "CC BY-SA 4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Vespino_NLX.jpg",
-    "fondo": "img/vespinos/vespino-08.jpg"
+    "fondo": "img/vespinos/vespino-08.webp"
   },
   {
     "src": "img/recortes/vespino-negro.webp",
@@ -47,6 +47,6 @@
     "autor": "Iñaki Pérez de Albéniz",
     "licencia": "CC BY 2.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Vespino.jpg",
-    "fondo": "img/vespinos/vespino-10.jpg"
+    "fondo": "img/vespinos/vespino-10.webp"
   }
 ]

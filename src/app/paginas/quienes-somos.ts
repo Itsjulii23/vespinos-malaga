@@ -85,6 +85,6 @@ import { Cabeza } from './cabeza';
 export class QuienesSomos {
   protected readonly club = CLUB;
   protected readonly fotoDe = fotoDe;
-  protected readonly fotos = ['img/vespinos/vespino-04.jpg', 'img/vespinos/vespino-02.jpg'].map((s) => fotoDe(s)!).filter(Boolean);
+  protected readonly fotos = ['img/vespinos/vespino-04.webp', 'img/vespinos/vespino-02.webp'].map((s) => fotoDe(s)!).filter(Boolean);
   protected readonly mapa = 'https://www.google.com/maps/search/?api=1&query=C.%20Shanti%20And%C3%ADa%2C%2013%2C%2029006%20M%C3%A1laga';
 }
