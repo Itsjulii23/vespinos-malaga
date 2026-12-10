@@ -99,8 +99,9 @@ html { scroll-padding-top: 5rem; }
 .logo-carretera { fill: none; stroke: var(--tinta); stroke-width: 6; stroke-linecap: round; }
 .logo-raya { fill: none; stroke: var(--faro); stroke-width: 1.2; stroke-dasharray: 5 4; }
 .logo-placa rect { fill: var(--faro); stroke: var(--tinta); stroke-width: 2; }
-.logo-placa text { font: 400 12px var(--placa); fill: var(--tinta); letter-spacing: 2px; }
-.logo-placa { transform-origin: 178px 56px; transition: rotate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1.5); }
+/* Letra algo menor, espaciado de placa y hueco claro entre "DE" y "MÁLAGA", con aire hasta el borde de la placa */
+.logo-placa text { font: 400 11.5px var(--placa); fill: var(--tinta); letter-spacing: 1.8px; word-spacing: 3px; }
+.logo-placa { transform-origin: 182px 56px; transition: rotate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1.5); }
 .logo-moto { translate: 8px 53px; transition: translate 1.3s cubic-bezier(0.45, 0, 0.2, 1); }
 .logo-moto-cuerpo { fill: var(--morado); stroke: var(--esmalte); stroke-width: 1.4; stroke-linejoin: round; }
 .logo-moto-linea { fill: none; stroke: var(--esmalte); stroke-width: 2; stroke-linecap: round; }
