@@ -1,24 +1,8 @@
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="cabecera" [class.con-scroll]="conScroll()">
-  <!-- Logo provisional del club: cuando llegue el oficial, se cambia este SVG por <img src="img/logo.svg" alt=""> -->
   <a class="marca" routerLink="/" aria-label="Vespinos de Málaga, inicio">
-    <svg class="logo" viewBox="0 0 240 72" aria-hidden="true">
-      <text x="7" y="40" class="logo-sombra">Vespinos</text>
-      <text x="4" y="37" class="logo-nombre">Vespinos</text>
-      <path d="M4 61 Q60 56 122 60" class="logo-carretera" />
-      <path d="M10 61 Q60 56.6 116 60" class="logo-raya" />
-      <g class="logo-placa">
-        <rect x="128" y="46" width="108" height="21" rx="4" />
-        <text x="183" y="60.5" text-anchor="middle">DE MÁLAGA</text>
-      </g>
-      <g class="logo-moto">
-        <path d="M-4 -4 Q-3 -11 6 -11 H11 L13 -4 Z" class="logo-moto-cuerpo" />
-        <path d="M0 -13 H8 M6 -6 L15 -11 M19 0 L15 -17 M12 -17 H18" class="logo-moto-linea" />
-        <g class="logo-rueda" style="transform-origin: 0px 0px"><circle r="4.4" /><path d="M-4.4 0 H4.4" /></g>
-        <g class="logo-rueda" style="transform-origin: 19px 0px"><circle cx="19" r="4.4" /><path d="M14.6 0 H23.4" /></g>
-      </g>
-    </svg>
+    <img class="logo" src="img/logo/club-vespinos-malaga-rect.webp" width="520" height="347" alt="" />
   </a>
   <!-- En pantallas estrechas el menú se pliega tras este botón; en las anchas el botón no se ve -->
   <button type="button" class="menu-boton" aria-controls="menu-principal" [attr.aria-expanded]="menuAbierto()" (click)="menuAbierto.set(!menuAbierto())">

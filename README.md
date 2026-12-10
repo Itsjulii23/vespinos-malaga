@@ -75,7 +75,7 @@ Si falta o sobra una coma, la web no compila y el error dice en qué línea est�
 
 Hasta que lleguen los materiales del club, la web usa contenido de relleno marcado como "ejemplo". Las fotos son de Vespinos reales con licencia libre, de Wikimedia Commons, y la galería muestra sus créditos. Los datos reales del club (la sede, los unos 150 Vespinos y la inauguración de octubre de 2025) salen de la prensa local y del Ayuntamiento de Málaga.
 
-Faltan todavía el logo oficial en la cabecera, las fotos del club, las fechas reales de las quedadas, los patrocinadores, el horario de la sede y la cuota de socio.
+Faltan todavía las fotos del club, las fechas reales de las quedadas, los patrocinadores, el horario de la sede y la cuota de socio.
 
 ## Estructura
 

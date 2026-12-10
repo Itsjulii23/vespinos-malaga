@@ -7,7 +7,7 @@ import { Cabeza } from './cabeza';
   imports: [Cabeza],
   template: `
     <app-cabeza titulo="Galería" texto="Vespinos del club, rutas y quedadas. Pulsa una foto para verla grande." moto="img/recortes/vespino-negro.webp" />
-    <section class="pagina pagina-ancha">
+    <section class="pagina">
       <p class="etiqueta">Fotos de ejemplo de Wikimedia Commons hasta que el club mande las suyas</p>
       <ul class="mosaico">
         @for (f of fotos; track f.src; let i = $index) {

@@ -8,7 +8,7 @@ import { Cabeza } from './cabeza';
   imports: [TarjetaArticulo, Cabeza],
   template: `
     <app-cabeza titulo="Blog" texto="Novedades del club, historia del Vespino y consejos de restauración." moto="img/recortes/vespino-alx.webp" />
-    <section class="pagina pagina-ancha">
+    <section class="pagina">
 
       <nav class="filtro-meses" aria-label="Filtrar por mes">
         <button type="button" [class.activo]="!mes()" [attr.aria-pressed]="!mes()" (click)="mes.set(null)">
